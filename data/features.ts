@@ -1,0 +1,173 @@
+import type { AiFeature } from "@/types";
+
+export const features: AiFeature[] = [
+  {
+    id: "face-groups",
+    name: "Face Groups",
+    slug: "face-groups",
+    tagline: "Groups photos of the same person.",
+    status: "active",
+    icon: "ScanFace",
+    color: "blue",
+    purpose: "Groups photos of the same person so you can find everyone in a tap.",
+    dataUsed: "Facial embeddings generated from photos you upload.",
+    retention: "Stored until you disable Face Groups.",
+    userBenefit: "Find every photo of a loved one instantly, without tagging by hand.",
+    privacyImpact: "Higher",
+    aiModel: "On-device face embedding model (FaceNet-class)",
+    overview:
+      "Face Groups looks at the faces in your library and quietly clusters the ones that appear to be the same person. It never attaches a name unless you add one, and the grouping stays inside your account.",
+    benefits: [
+      "Instantly gather every photo of a person into one group.",
+      "Powers ‘People’ suggestions in Memories and Search.",
+      "Works without any manual tagging.",
+    ],
+    risks: [
+      "Facial embeddings are sensitive biometric-style data.",
+      "Similar-looking people are occasionally grouped together.",
+    ],
+    controls: [
+      "Pause grouping at any time — existing groups freeze.",
+      "Delete all facial embeddings in one tap.",
+      "Remove individual faces from a group.",
+    ],
+    itemsAffected: 1284,
+    lastActivity: "2 hours ago",
+  },
+  {
+    id: "magic-editor",
+    name: "Magic Editor",
+    slug: "magic-editor",
+    tagline: "Reimagines photos with generative AI.",
+    status: "active",
+    icon: "Wand2",
+    color: "red",
+    purpose: "Lets you move, remove, and reimagine parts of a photo using generative AI.",
+    dataUsed: "The specific photo you choose to edit, processed at edit time.",
+    retention: "Edits are saved as copies; nothing is retained after you close the editor.",
+    userBenefit: "Fix a distracting background or reframe a shot in seconds.",
+    privacyImpact: "Medium",
+    aiModel: "Generative image model (Imagen-class)",
+    overview:
+      "Magic Editor only runs when you actively open a photo and ask for a change. It processes just that image, returns a new version, and keeps the original untouched.",
+    benefits: [
+      "Studio-grade edits without design skills.",
+      "Original photo is always preserved.",
+      "Runs only on the photo you pick, only when you ask.",
+    ],
+    risks: [
+      "Generative edits can alter the reality of a moment.",
+      "Edited photo is processed in the cloud during the edit.",
+    ],
+    controls: [
+      "Pause Magic Editor to hide the tool entirely.",
+      "Every edit is reversible to the original.",
+      "No edit history is used to train models on your account.",
+    ],
+    itemsAffected: 37,
+    lastActivity: "Yesterday",
+  },
+  {
+    id: "smart-search",
+    name: "Smart Search",
+    slug: "smart-search",
+    tagline: "Find photos by what's in them.",
+    status: "active",
+    icon: "Search",
+    color: "yellow",
+    purpose: "Understands the content of photos so you can search ‘beach’ or ‘birthday cake’.",
+    dataUsed: "Object and scene labels derived from your photos.",
+    retention: "The search index is kept up to date until you turn Smart Search off.",
+    userBenefit: "Search your memories in plain language instead of scrolling for hours.",
+    privacyImpact: "Medium",
+    aiModel: "Multimodal vision-language model",
+    overview:
+      "Smart Search reads what appears in a photo — a dog, a mountain, a document — and builds a private index so your searches return the right memories fast.",
+    benefits: [
+      "Search by objects, places, text, and scenes.",
+      "No manual albums or tags required.",
+      "Index stays private to your account.",
+    ],
+    risks: [
+      "Content labels are a detailed map of your life.",
+      "Occasional mislabels can surface unexpected photos.",
+    ],
+    controls: [
+      "Turn Smart Search off to stop indexing new photos.",
+      "Delete the search index without deleting photos.",
+      "Object Detection can be paused independently.",
+    ],
+    itemsAffected: 8642,
+    lastActivity: "20 minutes ago",
+  },
+  {
+    id: "location-memories",
+    name: "Location Memories",
+    slug: "location-memories",
+    tagline: "Organizes photos by where they were taken.",
+    status: "active",
+    icon: "MapPin",
+    color: "green",
+    purpose: "Groups photos by place so trips and cities become their own collections.",
+    dataUsed: "Location data attached to photos, plus recognized landmarks.",
+    retention: "Kept until you disable Location Memories or remove location data.",
+    userBenefit: "Relive a trip as a single, beautifully organized collection.",
+    privacyImpact: "Higher",
+    aiModel: "Geospatial clustering + landmark recognition",
+    overview:
+      "Location Memories reads the place a photo was taken and clusters nearby moments into trips and cities. It can also recognize well-known landmarks when GPS is missing.",
+    benefits: [
+      "Automatic trip and city collections.",
+      "Rediscover places you visited years ago.",
+      "Powers map view across your library.",
+    ],
+    risks: [
+      "Location history reveals where you live and travel.",
+      "Landmark recognition can infer places from photo content.",
+    ],
+    controls: [
+      "Disable Location Memories to stop place clustering.",
+      "Remove location data from photos individually.",
+      "Landmark recognition can be turned off separately.",
+    ],
+    itemsAffected: 412,
+    lastActivity: "3 hours ago",
+  },
+  {
+    id: "memories",
+    name: "Memories",
+    slug: "memories",
+    tagline: "Creates highlight collections automatically.",
+    status: "active",
+    icon: "Sparkles",
+    color: "blue",
+    purpose: "Resurfaces your best moments as ready-made highlight stories.",
+    dataUsed: "Signals from Face Groups, Location Memories, and Smart Search.",
+    retention: "Generated collections stay until you dismiss or disable Memories.",
+    userBenefit: "Be gently reminded of the moments that matter, at the right time.",
+    privacyImpact: "Medium",
+    aiModel: "Ranking model over existing AI signals",
+    overview:
+      "Memories is the storyteller that sits on top of the other features. It combines people, places, and content signals to assemble highlight collections — the ‘Trip to Goa’ or ‘Best of last month’ you see at the top of your library.",
+    benefits: [
+      "Automatic highlight reels with no effort.",
+      "Surfaces forgotten moments at meaningful times.",
+      "Fully explainable — every Memory shows why it was made.",
+    ],
+    risks: [
+      "Can occasionally resurface sensitive or sad moments.",
+      "Depends on other AI features being enabled.",
+    ],
+    controls: [
+      "Pause Memories to stop new collections.",
+      "Hide specific people or dates from Memories.",
+      "Delete generated Memories without losing photos.",
+    ],
+    itemsAffected: 96,
+    lastActivity: "1 hour ago",
+  },
+];
+
+export function getFeature(slug: string): AiFeature | undefined {
+  return features.find((f) => f.slug === slug);
+}
